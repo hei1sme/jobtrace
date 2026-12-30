@@ -29,7 +29,7 @@ def jobtrace_daily():
         interval = context["data_interval_start"].isoformat()
         fixture = context["params"]["fixture"] is True
         probe = fixture and context["params"]["retry_probe"] is True
-        # Retry uses the same interval and pinned bytes. Fixed fixture paths only.
+        # Retry uses the same interval. The collector enforces source-specific polling limits.
         arguments = (
             [
                 "fixture",
@@ -78,7 +78,9 @@ def jobtrace_daily():
 
     greenhouse = source.override(task_id="greenhouse")("greenhouse", "greenhouse")
     lever = source.override(task_id="lever")("lever", "leverdemo")
-    jobicy = source.override(task_id="jobicy")("jobicy", "tracked-sample")
+    jobicy = source.override(task_id="jobicy", retry_delay=timedelta(hours=1))(
+        "jobicy", "tracked-sample"
+    )
     [greenhouse, lever, jobicy] >> analytics()
 
 

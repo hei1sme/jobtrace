@@ -4,7 +4,7 @@ import json
 import pytest
 
 from jobtrace import jobicy
-from jobtrace.evidence import canonical, fixture_capture, load_capture, save_capture
+from jobtrace.evidence import canonical, digest, fixture_capture, load_capture, save_capture
 from jobtrace.parsers import parse_capture
 from jobtrace.pipeline import ingest
 from jobtrace.store import connect, history
@@ -83,3 +83,57 @@ def test_jobicy_cache_and_hourly_poll_guard(tmp_path, fixture_dir, monkeypatch):
     blocked = jobicy.collect_jobicy(tmp_path, "2026-11-02T00:00:00Z")
     assert not parse_capture(load_capture(tmp_path, blocked))[2]
     assert len(calls) == 2
+
+
+@pytest.mark.parametrize("legacy_pin", [False, True])
+@pytest.mark.parametrize("failure", [(None, "transport_failure"), (503, "http_error")])
+def test_transient_jobicy_failure_recovers_after_shared_cooldown(
+    tmp_path, fixture_dir, monkeypatch, legacy_pin, failure
+):
+    fixture = fixture_capture(fixture_dir / "jobicy_open.json")
+    interval = "2026-11-01T00:00:00+00:00"
+    observed = "2026-11-01T00:05:00+00:00"
+    clock = 10_000
+    calls = []
+    status, error = failure
+
+    def request(url):
+        calls.append(url)
+        if len(calls) == 2:
+            return dict(url=url, status=status, error=error, body=b"", observed_at=observed)
+        page = fixture["pages"][1 if "/status?" in url else 0]
+        return {**page, "url": url, "observed_at": observed}
+
+    monkeypatch.setattr(jobicy.time, "time", lambda: clock)
+    monkeypatch.setattr(jobicy, "get_page", request)
+    failed_path = jobicy.collect_jobicy(tmp_path, interval)
+    failed_bytes = failed_path.read_bytes()
+    failed = load_capture(tmp_path, failed_path)
+    assert not parse_capture(failed)[2]
+    assert failed["request_count"] == 2
+    assert failed["pages"][1]["error"] == error
+
+    if legacy_pin:
+        key = digest(canonical(["jobicy", "tracked-sample", interval]))
+        legacy_path = tmp_path / "pins" / f"jobicy-{key}.json"
+        jobicy.pin_page(tmp_path, legacy_path, failed["pages"][1])
+        legacy_bytes = legacy_path.read_bytes()
+
+    clock += jobicy.POLL_SECONDS - 1
+    for blocked_interval in (interval, "2026-11-02T00:00:00Z"):
+        blocked = load_capture(tmp_path, jobicy.collect_jobicy(tmp_path, blocked_interval))
+        assert blocked["request_count"] == 0
+        assert blocked["pages"][0]["error"] == "hourly_poll_limit"
+    assert len(calls) == 2
+
+    clock += 1
+    recovered = load_capture(tmp_path, jobicy.collect_jobicy(tmp_path, interval))
+    assert parse_capture(recovered)[2]
+    assert recovered["request_count"] == 1
+    assert calls[-1] == calls[-2]
+    repeated = load_capture(tmp_path, jobicy.collect_jobicy(tmp_path, interval))
+    assert repeated["request_count"] == 0
+    assert repeated["pages"] == recovered["pages"]
+    assert failed_path.read_bytes() == failed_bytes
+    if legacy_pin:
+        assert legacy_path.read_bytes() == legacy_bytes

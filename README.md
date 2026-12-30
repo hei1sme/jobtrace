@@ -14,7 +14,7 @@ The failure was a network error at one source. It also showed a design mistake i
 
 | Seven-day study | Runs succeeded | Failed | Missed | Source |
 |---|---|---|---|---|
-| Home server, 25 Nov to 2 Dec 2026 | 6 of 7 | 1 | 0 | Reported by the agent that operates the server; not checked independently |
+| Home server, 25 Nov to 2 Dec 2026 | 6 of 7 | 1 | 0 | [Report exported from the server](docs/HOMELAB_DEPLOYMENT_RESULT.md) |
 | Laptop, 17 to 24 Nov 2026 | 1 of 7 | 0 | 6 | [Checked against saved evidence](docs/LAPTOP_STUDY_RESULT.md) |
 
 The two studies are separate and are never added together.
@@ -22,10 +22,6 @@ The two studies are separate and are never added together.
 **The data is small.** On 30 December the server reported 51 distinct postings from three sources: one company
 board, one vendor demo feed, and three tracked listings. This tests the pipeline. It says
 nothing about the job market.
-
-> [!NOTE]
-> The code here is the version first deployed on the server. The retry fix that runs there now is **not in this
-> repository yet**. See [status](docs/STATUS.md).
 
 ## Try it
 
@@ -100,12 +96,14 @@ retried twice, as configured. Both retries failed without sending a request.
 
 The cause was a rule of my own. To respect Jobicy's limit of one polling pass per hour, the collector saves the first
 answer of the day and reuses it. It saved the *failure* too, so every retry read the same failure. I
-[reproduced this](docs/VERIFICATION.md#the-jobicy-retry-defect) with the code in this repository and a fake
-network. Waiting an hour does not help, because the failure stays saved for that day.
+[reproduced this](docs/VERIFICATION.md#the-jobicy-retry-defect) with the first version and a fake network. Waiting
+an hour did not help, because the failure stayed saved for that day.
 
-The rest is reported from the server. A manual run at 10:23 got HTTP 200. The version there now waits one hour,
-asks again, and keeps the failed response as evidence. From 10 to 30 December, 21 of 21 scheduled runs succeeded.
-Why the network failed is unknown: the first version did not save the type of error.
+The fix, now in this repository: a temporary error is kept as evidence but not reused. Airflow waits one hour and
+asks again. The five tests written for the fix fail on the old code and pass on the new code. The server reports
+that all 35 scheduled runs from 26 November to 30 December succeeded. Jobicy did not fail again during the study, so
+there is no evidence yet of the new retry working on a real failure. Why the network failed is unknown: the first version did not save the
+type of error.
 
 **Six silent days.** The laptop study has no runs for its last six days. When and why the scheduler stopped is
 unknown. The report counts these days as missed and does not fill them in later.
@@ -115,7 +113,7 @@ unknown. The report counts these days as missed and does not fill them in later.
 ```bash
 .venv/bin/python scripts/setup-databases.py     # creates the separate test database
 export JOBTRACE_TEST_DATABASE_URL="${DATABASE_URL%/jobtrace}/jobtrace_test"
-bash scripts/check.sh                           # lint, format, 44 tests
+bash scripts/check.sh                           # lint, format, 49 tests
 ```
 
 The tests erase only a database whose name ends in `_test`, and they do not use the network.
@@ -140,8 +138,8 @@ For a permanent server with Airflow, see the [server guide](docs/HOMELAB.md).
 ## Limits
 
 - Three small sources, 33 postings on the first day. No claim about scale, speed or market coverage.
-- The server results come from a report. The [closeout](docs/PROJECT_CLOSEOUT.md) lists what is proven and what is
-  still open.
+- The server results come from reports and exported files. I did not repeat them on another machine. The
+  [closeout](docs/PROJECT_CLOSEOUT.md) lists what is proven and what is still open.
 - Postings that become `uncertain` stay so until the source lists them again.
 - Hashes detect damaged files. They do not stop an administrator who changes both the files and the database.
 - The CI workflow has never run on GitHub.

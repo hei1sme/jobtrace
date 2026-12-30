@@ -1,22 +1,28 @@
 # Verification
 
-## Checks of 30 December 2026, laptop
+## Checks of 31 December 2026, laptop
 
 All of these are **checked here**, on Ubuntu 24.04 (WSL2) with Python 3.12 and a new PostgreSQL 17.12 container.
-Pipeline SHA-256: `b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840`, equal to the first version deployed
-on the server and different from the version that runs there now.
+Pipeline SHA-256: `946755b193397d3139c66e3d764f12b3c81bda1e457751fa6bac7f0598e69b8d`, the value the server reports for its
+running version.
 
 | Check | Result |
 |---|---|
-| `scripts/check.sh` before any change | Lint, format and dependencies pass; **43 tests passed** |
-| `scripts/check.sh` with the new example test | **44 tests passed** |
+| Files received from the server | 21 of 21 match their manifest |
+| `scripts/check.sh` | Lint, format and dependencies pass; **49 tests passed** |
+| The 5 tests written for the fix, run on the old code | All 5 fail, as they should |
 | `dbt build` on invented data | 3 views built, 11 tests passed |
-| `scripts/check-airflow.py` | 4 tasks succeeded: 3 collectors on try 2 after a forced failure, analytics on try 1 |
-| Clean clone in an empty folder | The README steps with uv work: install, example, **44 tests passed**, dbt 3 views and 11 tests. The Airflow environment was not rebuilt in the clone; the check above used the existing one |
-| Saved laptop evidence | 10 of 10 raw files match their hash; the study manifest hash matches |
+| `scripts/check-airflow.py` | 4 tasks succeeded: 3 collectors on try 2 after a forced failure, analytics on try 1. The one-hour delay is checked, then shortened for the test |
+| Clean clone in an empty folder | The README steps with uv work: install, example, **49 tests passed**, dbt 3 views and 11 tests. The Airflow environment was not rebuilt in the clone |
 
-The first Airflow attempt on this day failed, because the new test database had no tables yet. It passed after
-`jobtrace migrate`. `scripts/check.sh` also creates the tables, so run it first.
+On 30 December the first deployed version (`b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840`) passed its
+43 tests, dbt and the Airflow check. The saved laptop evidence was also checked: 10 of 10 raw files and the study
+manifest match their hashes.
+
+The Airflow check needs tables in the test database. Run `scripts/check.sh` first, or it fails.
+
+Not run here: the server installer `scripts/homelab/install-service.sh`. The server used its `--user` mode; the
+system-wide mode of this version has no reported run.
 
 ### Repeat them
 
@@ -42,7 +48,7 @@ DATABASE_URL="$JOBTRACE_TEST_DATABASE_URL" JOBTRACE_DATABASE=jobtrace_test \
 ## The Jobicy retry defect
 
 The server reported that retries after the failure of 25 November sent no request. This was reproduced here with the
-first deployed version and a fake network that always fails on the status request:
+**first deployed version** and a fake network that always fails on the status request:
 
 | Call for the same day | Requests sent | Can be published |
 |---|---|---|
@@ -51,8 +57,13 @@ first deployed version and a fake network that always fails on the status reques
 | Third try | 0 | No |
 | After the one-hour limit has passed | 0 | No |
 
-`collect_jobicy` saves the status response for the day even when it is an error, and later calls read that file. This
-supports the reported explanation. It does not test the fix, which is not in this repository yet.
+`collect_jobicy` saved the status response for the day even when it is an error, and later calls read that file. This
+supports the reported explanation.
+
+In the current version a temporary failure is not pinned. `test_transient_jobicy_failure_recovers_after_shared_cooldown`
+checks four cases: a network error and an HTTP 503, each with and without a failure file left by the old version. A
+retry before one hour sends nothing. A retry after one hour sends one request and recovers, and the failed capture is
+unchanged.
 
 ## Which test covers which rule
 
@@ -62,6 +73,7 @@ supports the reported explanation. It does not test the fix, which is not in thi
 | A failed fetch or bad data keeps the last valid state | `test_failure_preserves_last_valid`, `test_unresolved_status_never_becomes_closure`, `test_page_cap_is_incomplete` |
 | A missing job is not closed | `test_missing_is_uncertain_and_out_of_order_replay_is_safe` |
 | Only an explicit status closes or reopens | `test_explicit_closure_and_reopening_preserve_source_evidence` |
+| A temporary Jobicy failure can be retried after one hour | `test_transient_jobicy_failure_recovers_after_shared_cooldown` |
 | A failed load leaves nothing half-written | `test_atomic_rollback_retry` |
 | Replay gives the same state | `test_rebuild_from_preserved_history`, `test_closure_replay_is_idempotent_and_does_not_undo_reopening` |
 | Similar company names are not merged | `test_company_name_similarity_never_merges_source_identity` |

@@ -1,16 +1,27 @@
 {
-  "recorded_on": "2026-12-30",
-  "provenance": "Report by the agent operating the home server, 2026-12-30 19:27 UTC+7; earlier summary 2026-12-10",
+  "recorded_on": "2026-12-31",
+  "provenance": "Server result document 2026-12-10, read-only report 2026-12-30, export and restore report 2026-12-31",
   "independently_verified_in_this_checkout": false,
   "software_sha256": {
     "first_deployed": "b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840",
-    "running": "946755b193397d3139c66e3d764f12b3c81bda1e457751fa6bac7f0598e69b8d"
+    "running": "946755b193397d3139c66e3d764f12b3c81bda1e457751fa6bac7f0598e69b8d",
+    "merged_in_this_repository": true
   },
   "study": {
     "inclusive_start": "2026-11-25T07:00:00+07:00",
     "exclusive_end": "2026-12-02T07:00:00+07:00",
-    "scheduled_runs": {"expected": 7, "attempted": 7, "successful": 6, "failed": 1, "missed": 0},
-    "source_intervals": {"expected": 21, "attempted": 21, "in_fully_successful_runs": 18},
+    "scheduled_runs": {
+      "expected": 7,
+      "attempted": 7,
+      "successful": 6,
+      "failed": 1,
+      "missed": 0
+    },
+    "source_intervals": {
+      "expected": 21,
+      "attempted": 21,
+      "in_fully_successful_runs": 18
+    },
     "interruptions_between_runs": null,
     "failure": {
       "date": "2026-11-25",
@@ -23,21 +34,51 @@
     }
   },
   "after_study": {
-    "first_date": "2026-12-10",
-    "last_date": "2026-12-30",
-    "scheduled_runs": {"expected": 21, "successful": 21, "failed": 0, "missed": 0},
-    "earlier_summary_through_2026-12-10": {"reported": 15, "successful": 15},
-    "may_overlap": true
+    "periods": [
+      {
+        "first": "2026-12-02",
+        "last": "2026-12-10",
+        "scheduled": 9,
+        "successful": 9
+      },
+      {
+        "first": "2026-12-10",
+        "last": "2026-12-30",
+        "scheduled": 21,
+        "successful": 21
+      }
+    ],
+    "shared_day": "2026-12-10"
   },
-  "reboots_recovered": ["2026-12-05", "2026-12-20"],
+  "reboots_recovered": [
+    "2026-12-05",
+    "2026-12-20"
+  ],
   "data_on_2026-12-30": {
     "distinct_postings": 51,
-    "greenhouse": {"open": 23, "unknown": 15},
-    "lever_demo": {"open": 10},
-    "jobicy": {"closed": 3},
+    "greenhouse": {
+      "open": 23,
+      "unknown": 15
+    },
+    "lever_demo": {
+      "open": 10
+    },
+    "jobicy": {
+      "closed": 3
+    },
     "observations": 1234,
     "database_mib": 9.18,
     "raw_files": 69
   },
-  "backup": {"created": "2026-11-25T01:26:00+07:00", "checksum_passes": true, "covers_running_version": false}
+  "backup": {
+    "finished": "2026-12-31T02:44:36+07:00",
+    "covers_running_version": true,
+    "isolated_restore_matched": true,
+    "original_report_sha256": "3e9312b65f5e88834c1e485d9c56cd78adbe26541f49d1d7b9fe49a29419a460",
+    "airflow_started_from_restore": false
+  },
+  "exported_files": {
+    "server-study/study.json": "eeb179bb08281817bb005f995fcac6b16f5c346e42642dbb8111b66c134f440d",
+    "server-study/report.json": "970eddd7939a121a0c658fd74a3a8fccfbde1f58d313d56c22982e4bdb518d67"
+  }
 }

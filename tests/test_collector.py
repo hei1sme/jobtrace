@@ -1,10 +1,22 @@
 import json
+from urllib.error import URLError
 
 import pytest
 
 from jobtrace import collector
 from jobtrace.evidence import canonical, load_capture
 from jobtrace.parsers import parse_capture
+
+
+def test_transport_failure_records_exception_type_without_message(monkeypatch):
+    def fail(*args, **kwargs):
+        raise URLError(TimeoutError("private diagnostic"))
+
+    monkeypatch.setattr(collector.urllib.request.OpenerDirector, "open", fail)
+    page = collector.get_page("https://example.invalid")
+    assert page["error"] == "transport_failure"
+    assert page["transport_error_type"] == "TimeoutError"
+    assert "private diagnostic" not in str(page)
 
 
 def lever_job(job_id):

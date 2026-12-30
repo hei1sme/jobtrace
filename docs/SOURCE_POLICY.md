@@ -34,8 +34,9 @@ the closure requirement without weakening Greenhouse/Lever absence rules.
   active listings and is not claimed as a live closure observation.
 - Fair use permits ordinary integrations and requires attribution and at most
   one synchronization pass per hour. A persisted, locked one-hour guard includes
-  failed passes; daily scheduling is slower. Successful and failed status responses
-  are pinned per interval; retry/replay does not generate another polling pass.
+  failed passes; daily scheduling is slower. Final status responses are
+  pinned per interval; replay does not generate another polling pass. Temporary
+  failures may be polled again after the one-hour guard.
   No cursor traversal, broad collection, candidate records or third-party ATS
   access is implemented.
 
@@ -109,6 +110,7 @@ company or posting URL.
 
 **Recommendation: stop the daily schedule.** The terms do not force a stop, but more days add little. The study is
 complete. The server reports that all three tracked Jobicy listings are closed, so the daily check can only find a
-reopening. Lever is a demo feed. Export the evidence and make a tested backup first, then pause the DAG.
+reopening. Lever is a demo feed. The study is exported and a [tested backup](BACKUP_RESTORE_RESULT.md) exists, so
+the DAG can be paused safely.
 
 To continue instead, write down a new purpose, an end date and a new Jobicy sample. **The owner has not decided yet.**

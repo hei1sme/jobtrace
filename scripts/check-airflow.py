@@ -1,7 +1,7 @@
 """Run with .venv-airflow; deterministic real DAG run against the *_test application DB."""
 
 import os
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from airflow.dag_processing.dagbag import DagBag
 from airflow.models.taskinstance import TaskInstance
@@ -15,6 +15,10 @@ dag = bag.dags.get("jobtrace_daily")
 assert dag and set(dag.task_ids) == {"greenhouse", "lever", "jobicy", "analytics"}
 assert dag.max_active_runs == 1
 assert all(t.retries == 2 for t in dag.tasks)
+jobicy = dag.get_task("jobicy")
+assert jobicy.retry_delay == timedelta(hours=1)
+# This synthetic DagRun makes no HTTP requests and can skip the production wait.
+jobicy.retry_delay = timedelta(seconds=5)
 run = dag.test(
     logical_date=datetime(2026, 11, 4, tzinfo=UTC),
     run_conf={"fixture": True, "retry_probe": True},

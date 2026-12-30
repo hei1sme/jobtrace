@@ -43,11 +43,12 @@ describe the prepublication phase and database rows record the final load outcom
 
 Company identity is scoped to provider and board. There is no fuzzy company merge.
 
-## Known defect in this version
+## Jobicy retries
 
-Jobicy status answers are pinned per day, including failed ones. A retry on the same
-day therefore reuses the failure. The server runs a fix that is not merged here yet;
-see [verification](VERIFICATION.md#the-jobicy-retry-defect).
+A final Jobicy answer is pinned for the day and reused. A temporary failure (network error, HTTP 408, 500, 502, 503 or
+504) is kept in its capture but not pinned. The next request can go out one hour after the previous one; before that, a
+retry fails without a request. The DAG therefore gives Jobicy two retries, one hour apart. HTTP 429 is not retried on
+the same day. The type of a network error is saved, but not its message.
 
 ## Closure limitation
 
@@ -72,7 +73,7 @@ does not identify a single employer; no companies are merged by name.
 A project supervisor starts the Airflow API, scheduler, DAG processor and triggerer. The API binds to
 127.0.0.1:8089. Airflow's extra log servers listen on all addresses by default, so they are disabled with
 `--skip-serve-logs`; task logs stay on disk. On the laptop this ran as a temporary user service with an
-eight-day limit. On the server it is a systemd service that starts at boot.
+eight-day limit. On the server it is a systemd user service that starts at boot.
 
 The study manifest freezes three sources and seven daily intervals. The observation
 report reconciles actual scheduled DagRuns and active task-instance rows, excludes

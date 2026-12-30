@@ -1,6 +1,7 @@
 """Bounded GET-only collector; successful pages are pinned for interval retries."""
 
 import fcntl
+import http.client
 import json
 import time
 import urllib.error
@@ -60,12 +61,14 @@ def get_page(url):
             "error": "http_error",
             "observed_at": utcnow(),
         }
-    except (OSError, TimeoutError):
+    except (OSError, http.client.HTTPException) as exc:
+        cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc
         return {
             "url": url,
             "status": None,
             "body": b"",
             "error": "transport_failure",
+            "transport_error_type": type(cause).__name__,
             "observed_at": utcnow(),
         }
 

@@ -44,6 +44,7 @@ if [[ ! -e "$runtime_dir/runtime.env" ]]; then
   password=$(openssl rand -hex 24)
   printf 'JOBTRACE_DB_PASSWORD=%s\nDATABASE_URL=postgresql://jobtrace:%s@127.0.0.1:55432/jobtrace\n' \
     "$password" "$password" > "$runtime_dir/runtime.env"
+  printf 'JOBTRACE_AIRFLOW_HOME=%q\n' "$runtime_dir/airflow" >> "$runtime_dir/runtime.env"
 fi
 chmod 600 "$runtime_dir/runtime.env"
 if [[ ! -L .env ]]; then ln -s "$runtime_dir/runtime.env" .env; fi

@@ -40,8 +40,8 @@ if args.start and not path.exists():
                 "expected_source_intervals": 7 * len(ALLOWLIST),
                 "schedule": "0 0 * * * UTC",
                 "dag_id": "jobtrace_daily",
-                "note": "Manual/test runs excluded. Missing scheduled runs include "
-                "laptop/WSL downtime.",
+                "note": "Manual/test runs excluded. Missing scheduled runs can include "
+                "host or service downtime.",
             }
         ),
     )

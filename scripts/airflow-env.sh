@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source from the project root after loading .env.
 export PATH="$PWD/.venv-airflow/bin:$PATH"
-export AIRFLOW_HOME="$PWD/airflow/runtime"
+export AIRFLOW_HOME="${JOBTRACE_AIRFLOW_HOME:-$PWD/airflow/runtime}"
 export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
 export AIRFLOW__CORE__EXECUTOR=LocalExecutor

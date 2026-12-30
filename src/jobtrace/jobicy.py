@@ -10,6 +10,11 @@ from jobtrace.evidence import canonical, digest, immutable, save_capture, timest
 
 SAMPLE_SIZE = 3
 POLL_SECONDS = 3600
+RETRYABLE_HTTP_STATUSES = {408, 500, 502, 503, 504}
+
+
+def retryable_status(page):
+    return page["error"] == "transport_failure" or page["status"] in RETRYABLE_HTTP_STATUSES
 
 
 def saved_page(root, path):
@@ -34,12 +39,16 @@ def collect_jobicy(root: Path, interval: str):
     pins = root / "pins"
     pins.mkdir(parents=True, exist_ok=True)
     key = digest(canonical(["jobicy", "tracked-sample", interval]))
-    seed_path, status_path = pins / "jobicy-catalog.json", pins / f"jobicy-{key}.json"
+    seed_path = pins / "jobicy-catalog.json"
+    status_path = pins / f"jobicy-status-{key}.json"
+    legacy_path = pins / f"jobicy-{key}.json"
     requests, pages = 0, []
     with (pins / "jobicy.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if status_path.exists():
-            pages = [saved_page(root, seed_path), saved_page(root, status_path)]
+        cached_path = status_path if status_path.exists() else legacy_path
+        cached = saved_page(root, cached_path) if cached_path.exists() else None
+        if cached is not None and not retryable_status(cached):
+            pages = [saved_page(root, seed_path), cached]
         else:
             marker = pins / "jobicy-last-poll.txt"
             previous = float(marker.read_text()) if marker.exists() else 0
@@ -83,9 +92,10 @@ def collect_jobicy(root: Path, interval: str):
                         )
                         requests += 1
                         pages.append(status)
-                        # Preserve the response for this interval even when a retry is required.
-                        # Re-publication retries do not start a new synchronization pass.
-                        pin_page(root, status_path, status)
+                        # Transient failures remain in captures and can be polled again
+                        # after the shared cooldown. Retain other responses for this interval.
+                        if not retryable_status(status):
+                            pin_page(root, status_path, status)
         return save_capture(
             root,
             {

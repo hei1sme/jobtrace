@@ -1,0 +1,202 @@
+{
+  "checked_at": "2026-12-10T12:56:13.573999+00:00",
+  "study": {
+    "dag_id": "jobtrace_daily",
+    "exclusive_end": "2026-12-02T00:00:00+00:00",
+    "expected_source_intervals": 21,
+    "first_expected_interval": "2026-11-25T00:00:00+00:00",
+    "note": "Manual/test runs excluded. Missing scheduled runs include laptop/WSL downtime.",
+    "schedule": "0 0 * * * UTC",
+    "sources": [
+      [
+        "greenhouse",
+        "greenhouse"
+      ],
+      [
+        "jobicy",
+        "tracked-sample"
+      ],
+      [
+        "lever",
+        "leverdemo"
+      ]
+    ],
+    "started_at": "2026-11-24T18:24:57.386734+00:00"
+  },
+  "elapsed_gate_complete": true,
+  "expected_total": 21,
+  "due": 21,
+  "attempted": 21,
+  "successful": 18,
+  "missing": 0,
+  "intervals": [
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-25 00:00:00+00:00",
+      "outcome": "pipeline_incomplete",
+      "run_id": "scheduled__2026-11-25T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-25 00:00:00+00:00",
+      "outcome": "failed",
+      "run_id": "scheduled__2026-11-25T00:00:00+00:00",
+      "attempts": 3
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-25 00:00:00+00:00",
+      "outcome": "pipeline_incomplete",
+      "run_id": "scheduled__2026-11-25T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-26 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-26T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-26 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-26T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-26 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-26T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-27 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-27T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-27 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-27T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-27 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-27T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-28 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-28T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-28 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-28T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-28 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-28T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-29 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-29T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-29 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-29T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-29 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-29T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-30 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-30T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-30 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-30T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-30 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-11-30T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-12-01T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-12-01T00:00:00+00:00",
+      "attempts": 1
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "outcome": "success",
+      "run_id": "scheduled__2026-12-01T00:00:00+00:00",
+      "attempts": 1
+    }
+  ]
+}

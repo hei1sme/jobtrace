@@ -30,10 +30,12 @@ DATABASE_URL="${DATABASE_URL%/jobtrace}/jobtrace_test" JOBTRACE_DATABASE=jobtrac
 Read the [source policy](SOURCE_POLICY.md) first. Then install the service and turn on the DAG:
 
 ```bash
-bash scripts/homelab/install-service.sh
+bash scripts/homelab/install-service.sh --user    # without --user: a system service, needs sudo
 .venv-airflow/bin/airflow dags unpause jobtrace_daily
 .venv/bin/python scripts/observation-status.py --start    # fixes the dates of a new seven-day study
 ```
+
+`--user` needs systemd lingering, so that the service starts at boot: `loginctl enable-linger`.
 
 The DAG runs at 00:00 UTC. The service starts at boot and restarts after a failure. Everything listens on 127.0.0.1
 only. Do not put Airflow's simple login on the internet. To open the page from another computer, use an SSH tunnel:
@@ -46,7 +48,7 @@ ssh -N -L 8089:127.0.0.1:8089 USER@SERVER
 
 ```bash
 .venv-airflow/bin/airflow dags pause jobtrace_daily    # stop collecting, keep the service
-sudo systemctl stop jobtrace.service                   # stop Airflow, keep the database
+systemctl --user stop jobtrace.service                 # stop Airflow, keep the database
 ```
 
 Never use `docker compose down -v`: it deletes the database.
