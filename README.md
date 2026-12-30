@@ -1,3 +1,5 @@
+![JobTrace: three postings marked open, uncertain and closed](docs/cover.png)
+
 # JobTrace
 
 A job posting disappears from a feed. Did the job close, or did the download fail?
