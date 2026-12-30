@@ -154,5 +154,5 @@ Postings come from the public interfaces of [Jobicy](https://jobicy.com/jobs-rss
 not connected to these companies. No collected posting is in this repository, and all test data is invented.
 
 Built with Apache Airflow, dbt Core, PostgreSQL and psycopg. The Airflow constraints file in `locks/` comes from the
-Airflow project (Apache-2.0). JobTrace is written by Le Nguyen Gia Hung ([hei1sme](https://github.com/hei1sme)) with
+Airflow project (Apache-2.0). JobTrace is written by [Le Nguyen Gia Hung](https://heiisme.me) ([hei1sme](https://github.com/hei1sme)) with
 AI coding agents, under the [MIT licence](LICENSE).
