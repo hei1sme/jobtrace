@@ -1,0 +1,11 @@
+name: jobtrace
+version: '0.1.0'
+config-version: 2
+profile: jobtrace
+flags:
+  send_anonymous_usage_stats: false
+model-paths: [models]
+test-paths: [tests]
+models:
+  jobtrace:
+    +materialized: view

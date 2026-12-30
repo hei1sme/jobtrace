@@ -1,0 +1,53 @@
+name: local-pipeline-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17.12-bookworm@sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536
+        env:
+          POSTGRES_USER: jobtrace
+          POSTGRES_PASSWORD: ci-only-disposable
+          POSTGRES_DB: jobtrace_test
+        ports: ['127.0.0.1:55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U jobtrace -d jobtrace_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://jobtrace:ci-only-disposable@127.0.0.1:55432/jobtrace_test
+      JOBTRACE_TEST_DATABASE_URL: postgresql://jobtrace:ci-only-disposable@127.0.0.1:55432/jobtrace_test
+      JOBTRACE_DB_PASSWORD: ci-only-disposable
+      JOBTRACE_DATABASE: jobtrace_test
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.lock
+      - run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.lock
+          .venv/bin/python -m pip install --no-deps -e .
+          .venv/bin/python -m pip check
+      - run: |
+          bash scripts/check.sh
+      - run: |
+          .venv/bin/jobtrace fixture tests/fixtures/greenhouse_open.json
+          .venv/bin/jobtrace fixture tests/fixtures/greenhouse_missing.json || test "$?" -eq 2
+          .venv/bin/jobtrace fixture tests/fixtures/lever_open.json
+          .venv/bin/jobtrace fixture tests/fixtures/jobicy_open.json
+          .venv/bin/jobtrace fixture tests/fixtures/jobicy_closed.json
+          .venv/bin/jobtrace fixture tests/fixtures/jobicy_reopened.json
+          .venv/bin/dbt build --project-dir dbt --profiles-dir dbt --select +current_jobs run_health
+      - run: |
+          python -m venv .venv-airflow
+          .venv-airflow/bin/python -m pip install -r requirements-airflow.lock
+          .venv-airflow/bin/python -m pip check
+          source scripts/airflow-env.sh
+          export AIRFLOW__DATABASE__SQL_ALCHEMY_CONN="postgresql+psycopg2://jobtrace:ci-only-disposable@127.0.0.1:55432/postgres"
+          .venv-airflow/bin/airflow db migrate
+          .venv-airflow/bin/python scripts/check-airflow.py

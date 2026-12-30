@@ -1,0 +1,4 @@
+# Opt in on the homelab only; laptop defaults remain unchanged.
+services:
+  postgres:
+    restart: unless-stopped

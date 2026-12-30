@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: stg_observations
+    description: One row per published batch and source job; original field positions lead back to bytes.
+    columns:
+      - name: observation_key
+        data_tests: [unique, not_null]
+      - name: batch_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: source('evidence', 'batches')
+                field: batch_id
+  - name: current_jobs
+    description: One row per provider, board and job ID, with decision evidence and last valid content.
+    columns:
+      - name: job_key
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [open, closed, uncertain]
+      - name: evidence_attempt
+        data_tests:
+          - relationships:
+              arguments:
+                to: source('evidence', 'attempts')
+                field: attempt_id
+  - name: run_health
+    description: One row per attempted interval and source; retries are attempts, never extra successes.

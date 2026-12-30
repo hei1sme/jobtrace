@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-11-16T09:25:51.984211+00:00",
+  "project_version": "0.1.0",
+  "rule_version": "jobtrace-v1",
+  "software_sha256": "b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840",
+  "python": "3.12.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "postgresql": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "dependency_locks": {
+    "requirements.lock": "58d439eb73918a05fce015ac92724a76c714833a29bcb91e98e765fe0368a907",
+    "requirements-demo.lock": "2563fb1c2b4823c69dc3186c8bf63196660fdd57e6978edcf8010893a8946ac9",
+    "requirements-airflow.lock": "51534fd89c180482f061abcd7232333be5b8ec292225356d05858120391302cc"
+  },
+  "fixtures": {
+    "greenhouse_404.json": {
+      "fixture_sha256": "0c966297a79112d3ea9e30222aad9106c135e6f20ceaea94f22098d9555c09d8",
+      "page_sha256": [
+        "06f4774e4907cfa7a92e9b9ca9d8c4bfce76b387eab08b7fc4636217f0a05702"
+      ]
+    },
+    "greenhouse_count_mismatch.json": {
+      "fixture_sha256": "3c6501b606fa4b9d5a3154ba2b31cd46ff7b8190466ddeefe83e97474d977c65",
+      "page_sha256": [
+        "5c165b0fcfc8d9faaeec75c06e1a13dc8f22a454d59696538c7bb8a5e6faa3a6"
+      ]
+    },
+    "greenhouse_malformed.json": {
+      "fixture_sha256": "c21b24eb4aa27e3d1769eead1f9833c51979cad90d6f4b9fb420909080b8d4e3",
+      "page_sha256": [
+        "596dfa6ac644227a3caf34539a9fe4bffad4409f524d6ef9633ed14eb2adfe90"
+      ]
+    },
+    "greenhouse_missing.json": {
+      "fixture_sha256": "116ae02149f7436358df7e681676db6d808cfad3ea6abc993f347ea283ecc2bc",
+      "page_sha256": [
+        "e76a6c7d7d3bc3730fedef8dab8b7252505e87a3d36d50778edc415a388e12e2"
+      ]
+    },
+    "greenhouse_missing_field.json": {
+      "fixture_sha256": "ff08ab4bb1af2f6e46e3b260d30820c82428e6e3d5ee0b1d04035f91b430240f",
+      "page_sha256": [
+        "06fb539a2454571f1810576df94d89d2146440c332fa34029d2c7bff81bb7e68"
+      ]
+    },
+    "greenhouse_open.json": {
+      "fixture_sha256": "73139a81d27127c6e13a64bca41078ae764a41a12769e92f308e09f6fa341348",
+      "page_sha256": [
+        "06f4774e4907cfa7a92e9b9ca9d8c4bfce76b387eab08b7fc4636217f0a05702"
+      ]
+    },
+    "greenhouse_timeout.json": {
+      "fixture_sha256": "121cf6ea565a7fa25cfbc16d1b6e26cf36c7d399ffa15dd8e3faaff77fc80d9a",
+      "page_sha256": [
+        "06f4774e4907cfa7a92e9b9ca9d8c4bfce76b387eab08b7fc4636217f0a05702"
+      ]
+    },
+    "jobicy_closed.json": {
+      "fixture_sha256": "f75aabc243d1c099706d04711ee7e4eff84d1c6799957f4089d955db792ebaa1",
+      "page_sha256": [
+        "ecc57833bb6533dbf96ebfca922451c1ec6d301b4f02080ccd44e8cf96d6bbf0",
+        "7803d51f216c96c2048b20f29c6b38452288a6d3f2812202c0124d96ba928fff"
+      ]
+    },
+    "jobicy_open.json": {
+      "fixture_sha256": "b071767a376e31f92c6b4436c43bbc30b68e823ab5b7b2a2e0aee78fef9952ef",
+      "page_sha256": [
+        "ecc57833bb6533dbf96ebfca922451c1ec6d301b4f02080ccd44e8cf96d6bbf0",
+        "ec381a1f38583f40e6425cc360e6c3b23869998a6ea4fcdd95293154a908f9af"
+      ]
+    },
+    "jobicy_reopened.json": {
+      "fixture_sha256": "e2fc139124b5751e90914da264e15902e3f294da6799a8384c5e1922b118a148",
+      "page_sha256": [
+        "ecc57833bb6533dbf96ebfca922451c1ec6d301b4f02080ccd44e8cf96d6bbf0",
+        "52856724a62e7da4780868237aa87a8eb6fbd576d02acafeb80a98fbe3064f8b"
+      ]
+    },
+    "lever_open.json": {
+      "fixture_sha256": "ce2cf71c935653aa88304fa1d168160b6959ec6dd0e27c31e112777351873620",
+      "page_sha256": [
+        "cf3dd01f6c920d811f3dc98cd444930b9d6020b60ca76b26a9973a7d01fa28b0"
+      ]
+    }
+  },
+  "live_sample": [
+    {
+      "provider": "greenhouse",
+      "board": "greenhouse",
+      "interval_start": "2026-11-16 00:00:00+00:00",
+      "snapshot_hash": "8119c02a646acf539a665b99e325141e0f6d10bf041d76ecdcc6e46c88876366",
+      "observed_at": "2026-11-16 08:08:06.693387+00:00",
+      "manifest_hash": "052867b1ca664eec80f704c4e0833ec7885c98e5f3c6df815702999ba40cafc4",
+      "manifest_path": "data/attempts/8775dbfa-ea7b-491b-9191-e922e3d9462a.json",
+      "records": 20,
+      "explicitly_closed_records": 0
+    },
+    {
+      "provider": "jobicy",
+      "board": "tracked-sample",
+      "interval_start": "2026-11-16 00:00:00+00:00",
+      "snapshot_hash": "dc5bb43789ca9ce9bf09c4a68d6d6e5838a348e6104c4b47eb2871eb02377ed6",
+      "observed_at": "2026-11-16 09:11:05.988568+00:00",
+      "manifest_hash": "de4ed8fa2d654a20a21a4b1fc4618302c9c71829ce299d0bd016f50c31142657",
+      "manifest_path": "data/attempts/16943c79-fb96-41f1-95e5-8c39a5e772cf.json",
+      "records": 3,
+      "explicitly_closed_records": 0
+    },
+    {
+      "provider": "lever",
+      "board": "leverdemo",
+      "interval_start": "2026-11-16 00:00:00+00:00",
+      "snapshot_hash": "6fe3ed68f5e656fbb64d4d134bcf5a29ffb9624af1d3627fd0839a6a258e3f43",
+      "observed_at": "2026-11-16 08:13:48.571916+00:00",
+      "manifest_hash": "2b38b466151598db73e083fad0c276fbf09ae50ac214b9be77bc3044e5ba2698",
+      "manifest_path": "data/attempts/ddf4db07-3fac-4265-a1cb-0526b158e485.json",
+      "records": 10,
+      "explicitly_closed_records": 0
+    }
+  ],
+  "airflow_fixture_run": {
+    "run_id": "manual__2026-11-16T09:16:46.892402+00:00",
+    "logical_date": "2026-11-04 00:00:00+00:00",
+    "start_date": "2026-11-16 09:16:47.440487+00:00",
+    "end_date": "2026-11-16 09:17:05.554296+00:00",
+    "state": "success",
+    "tasks": [
+      {
+        "task_id": "analytics",
+        "try_number": 1,
+        "state": "success"
+      },
+      {
+        "task_id": "greenhouse",
+        "try_number": 2,
+        "state": "success"
+      },
+      {
+        "task_id": "jobicy",
+        "try_number": 2,
+        "state": "success"
+      },
+      {
+        "task_id": "lever",
+        "try_number": 2,
+        "state": "success"
+      }
+    ]
+  },
+  "dbt": {
+    "generated_at": "2026-11-16T09:25:48.123309Z",
+    "results": [
+      {
+        "id": "model.jobtrace.run_health",
+        "status": "success"
+      },
+      {
+        "id": "model.jobtrace.stg_observations",
+        "status": "success"
+      },
+      {
+        "id": "test.jobtrace.not_null_stg_observations_observation_key.b41c14ecf1",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.no_partial_publication",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.relationships_stg_observations_batch_id__batch_id__source_evidence_batches_.6a88c1cf65",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.unique_stg_observations_observation_key.64f70b9ec8",
+        "status": "pass"
+      },
+      {
+        "id": "model.jobtrace.current_jobs",
+        "status": "success"
+      },
+      {
+        "id": "test.jobtrace.accepted_values_current_jobs_status__open__closed__uncertain.4397cbbc91",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.closed_status_has_explicit_reason",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.no_unsupported_closures",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.not_null_current_jobs_job_key.f710eae1ba",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.uncertainty_preserves_last_valid",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.relationships_current_jobs_evidence_attempt__attempt_id__source_evidence_attempts_.6aa99b12e0",
+        "status": "pass"
+      },
+      {
+        "id": "test.jobtrace.unique_current_jobs_job_key.76dfc381d1",
+        "status": "pass"
+      }
+    ]
+  },
+  "closure_contract": {
+    "provider": "jobicy",
+    "rule": "jobicy_explicit_closed",
+    "documentation": "https://github.com/Jobicy/remote-jobs-api#batch-status-check",
+    "revision": "93de6162ef5669c03408aa93cb8078f6b65eaa55",
+    "scope": "Jobicy listing status; not proof a third-party employer filled a vacancy",
+    "fixture_sequence": [
+      "jobicy_open.json",
+      "jobicy_closed.json",
+      "jobicy_reopened.json"
+    ]
+  },
+  "open_gates": [
+    "seven-calendar-days-scheduled-history"
+  ],
+  "note": "Live sample counts are not throughput. Airflow run is synthetic and manual. Pytest/reproduction/startup commands and logs are recorded in VERIFICATION.md."
+}

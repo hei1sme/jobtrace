@@ -1,0 +1,20 @@
+name: jobtrace
+services:
+  postgres:
+    image: postgres:17.12-bookworm@sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536
+    environment:
+      POSTGRES_USER: jobtrace
+      POSTGRES_PASSWORD: ${JOBTRACE_DB_PASSWORD:?Run scripts/setup-local.sh first}
+      POSTGRES_DB: jobtrace
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtrace -d jobtrace"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: "no"
+volumes:
+  postgres_data:

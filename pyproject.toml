@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobtrace"
+version = "0.1.0"
+description = "Evidence-preserving public job-feed pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = ["psycopg[binary]==3.3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.5"]
+analytics = ["dbt-core==1.12.7", "dbt-postgres==1.11.0"]
+
+[project.scripts]
+jobtrace = "jobtrace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jobtrace = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires a disposable PostgreSQL database"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

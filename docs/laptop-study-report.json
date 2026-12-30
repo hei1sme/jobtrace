@@ -1,0 +1,259 @@
+{
+  "checked_at": "2026-12-10T13:56:54.145602+00:00",
+  "scope": "laptop_only",
+  "study_sha256": "300b16ba942921c0046375d4da7d7bae7cbc184056b3561ee59fd6b0ab2edb98",
+  "study": {
+    "dag_id": "jobtrace_daily",
+    "exclusive_end": "2026-11-24T00:00:00+00:00",
+    "expected_source_intervals": 21,
+    "first_expected_interval": "2026-11-17T00:00:00+00:00",
+    "note": "Manual/test runs excluded. Missing scheduled runs include laptop/WSL downtime.",
+    "schedule": "0 0 * * * UTC",
+    "sources": [
+      [
+        "greenhouse",
+        "greenhouse"
+      ],
+      [
+        "jobicy",
+        "tracked-sample"
+      ],
+      [
+        "lever",
+        "leverdemo"
+      ]
+    ],
+    "started_at": "2026-11-16T09:17:30.023985+00:00"
+  },
+  "scheduled_runs_expected": 7,
+  "scheduled_runs_present": 1,
+  "scheduled_runs_successful": 1,
+  "scheduled_run_states": {
+    "success": 1
+  },
+  "source_intervals": {
+    "expected_total": 21,
+    "due": 21,
+    "attempted": 3,
+    "successful": 3,
+    "missing": 18,
+    "elapsed_gate_complete": true
+  },
+  "source_outcomes": {
+    "success": 3,
+    "missing": 18
+  },
+  "manual_runs_in_window_excluded": 0,
+  "attempts_in_window": 3,
+  "batches_in_window": 3,
+  "evidence_attempts_checked": 3,
+  "distinct_raw_objects_checked": 4,
+  "metadata_export": {
+    "path": "data/observation/reconciliation/20261210T135653Z/airflow-run-task-export.json",
+    "sha256": "bd7d35580ced2073a7153d37566dc940bbb0bcde26ae65c4e0dfea721009f209"
+  },
+  "application_export": {
+    "path": "data/observation/reconciliation/20261210T135653Z/application-attempt-batch-export.json",
+    "sha256": "00f879e2c1870bdbbfac6730e022682854737ab97f9aba8799aee57c0c882770"
+  },
+  "evidence_integrity": {
+    "path": "data/observation/reconciliation/20261210T135653Z/evidence-integrity.json",
+    "sha256": "7e305035dec954f3cc2259d757edde7181388c60bbfcd9d76e060c1ec758a0e0"
+  },
+  "final_report": {
+    "path": "data/observation/reconciliation/20261210T135653Z/final-report.json",
+    "sha256": "2c42cf6db0458d1b614f7fdcba856c08237a2c909e8e71a84699f2d39cd83ea0"
+  },
+  "reconciliation_interpreter": ".venv-airflow/bin/python",
+  "database_access": "read-only; only existing PostgreSQL container started; scheduler not started",
+  "scheduled_runs_missed": 6,
+  "scheduled_runs_failed": 0,
+  "interpretation": "Reconciliation complete; incomplete laptop collection coverage retained honestly.",
+  "downtime_duration": null,
+  "missing_run_root_cause": "Not established by available records; do not equate missing runs with proven continuous host downtime.",
+  "daily_intervals": [
+    {
+      "interval_start": "2026-11-17 00:00:00+00:00",
+      "successful_source_intervals": 3,
+      "missing_source_intervals": 0,
+      "run_id": "scheduled__2026-11-17T00:00:00+00:00"
+    },
+    {
+      "interval_start": "2026-11-18 00:00:00+00:00",
+      "successful_source_intervals": 0,
+      "missing_source_intervals": 3,
+      "run_id": null
+    },
+    {
+      "interval_start": "2026-11-19 00:00:00+00:00",
+      "successful_source_intervals": 0,
+      "missing_source_intervals": 3,
+      "run_id": null
+    },
+    {
+      "interval_start": "2026-11-20 00:00:00+00:00",
+      "successful_source_intervals": 0,
+      "missing_source_intervals": 3,
+      "run_id": null
+    },
+    {
+      "interval_start": "2026-11-21 00:00:00+00:00",
+      "successful_source_intervals": 0,
+      "missing_source_intervals": 3,
+      "run_id": null
+    },
+    {
+      "interval_start": "2026-11-22 00:00:00+00:00",
+      "successful_source_intervals": 0,
+      "missing_source_intervals": 3,
+      "run_id": null
+    },
+    {
+      "interval_start": "2026-11-23 00:00:00+00:00",
+      "successful_source_intervals": 0,
+      "missing_source_intervals": 3,
+      "run_id": null
+    }
+  ],
+  "in_window_run_records": [
+    {
+      "id": 7,
+      "dag_id": "jobtrace_daily",
+      "run_id": "scheduled__2026-11-17T00:00:00+00:00",
+      "run_type": "scheduled",
+      "state": "success",
+      "logical_date": "2026-11-17 00:00:00+00:00",
+      "queued_at": "2026-11-17 06:26:55.762990+00:00",
+      "start_date": "2026-11-17 06:26:55.800587+00:00",
+      "end_date": "2026-11-17 06:27:08.835653+00:00"
+    }
+  ],
+  "in_window_task_records": [
+    {
+      "run_id": "scheduled__2026-11-17T00:00:00+00:00",
+      "logical_date": "2026-11-17 00:00:00+00:00",
+      "dag_state": "success",
+      "task_id": "analytics",
+      "state": "success",
+      "try_number": 1,
+      "start_date": "2026-11-17 06:27:05.749712+00:00",
+      "end_date": "2026-11-17 06:27:08.552100+00:00",
+      "working_set": true
+    },
+    {
+      "run_id": "scheduled__2026-11-17T00:00:00+00:00",
+      "logical_date": "2026-11-17 00:00:00+00:00",
+      "dag_state": "success",
+      "task_id": "greenhouse",
+      "state": "success",
+      "try_number": 1,
+      "start_date": "2026-11-17 06:26:55.952771+00:00",
+      "end_date": "2026-11-17 06:27:02.240777+00:00",
+      "working_set": true
+    },
+    {
+      "run_id": "scheduled__2026-11-17T00:00:00+00:00",
+      "logical_date": "2026-11-17 00:00:00+00:00",
+      "dag_state": "success",
+      "task_id": "jobicy",
+      "state": "success",
+      "try_number": 1,
+      "start_date": "2026-11-17 06:27:03.869519+00:00",
+      "end_date": "2026-11-17 06:27:05.235792+00:00",
+      "working_set": true
+    },
+    {
+      "run_id": "scheduled__2026-11-17T00:00:00+00:00",
+      "logical_date": "2026-11-17 00:00:00+00:00",
+      "dag_state": "success",
+      "task_id": "lever",
+      "state": "success",
+      "try_number": 1,
+      "start_date": "2026-11-17 06:26:55.953350+00:00",
+      "end_date": "2026-11-17 06:27:02.584887+00:00",
+      "working_set": true
+    }
+  ],
+  "evidence_integrity_checks": [
+    {
+      "attempt_id": "50241e21-9ef8-4705-8050-0143a06ec1c1",
+      "manifest_exists": true,
+      "manifest_hash_matches": true,
+      "capture_path": "data/captures/130aef98834c11a15a982b0b9b47e472027c0b1455c351c5c93a3c4ba47a9964.json",
+      "capture_hash": "130aef98834c11a15a982b0b9b47e472027c0b1455c351c5c93a3c4ba47a9964",
+      "software_hash": "b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840",
+      "capture_exists": true,
+      "capture_hash_matches": true,
+      "snapshot_hash_matches": true,
+      "raw_checks": [
+        {
+          "hash": "6a280ef72464570c806b3262a960b42e0ea4670de0f6f344894d136a5b0dd70d",
+          "exists": true,
+          "hash_matches": true
+        }
+      ],
+      "receipt_exists": true,
+      "receipt_sha256": "63f444be0c98f92aa924f09be7a942e93526f1f65f863416f04d3e0f588d1f6d",
+      "receipt_attempt_matches": true,
+      "receipt_publication": "complete"
+    },
+    {
+      "attempt_id": "75b430e3-1cc3-4412-95a3-6e725b91ccf0",
+      "manifest_exists": true,
+      "manifest_hash_matches": true,
+      "capture_path": "data/captures/e042afc0a2b9b66532ecd51d1e72803fe398ff1bd625b4282838390be8950383.json",
+      "capture_hash": "e042afc0a2b9b66532ecd51d1e72803fe398ff1bd625b4282838390be8950383",
+      "software_hash": "b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840",
+      "capture_exists": true,
+      "capture_hash_matches": true,
+      "snapshot_hash_matches": true,
+      "raw_checks": [
+        {
+          "hash": "6804b6854645f0ac0151f16bcd26ba20c164111d6471ecf567045be56bdac42a",
+          "exists": true,
+          "hash_matches": true
+        },
+        {
+          "hash": "fa79438f2fed5e79dec4392aadc30885891483337d15b22ed72d66e4f666ff3c",
+          "exists": true,
+          "hash_matches": true
+        }
+      ],
+      "receipt_exists": true,
+      "receipt_sha256": "29baae527094988553b23cddd8cec578da7f1b0f8410456065fd3fdd2482ccea",
+      "receipt_attempt_matches": true,
+      "receipt_publication": "complete"
+    },
+    {
+      "attempt_id": "2f5d0fd4-8f0b-4837-8ac4-c8091fba007c",
+      "manifest_exists": true,
+      "manifest_hash_matches": true,
+      "capture_path": "data/captures/0980c07f3793a856a83d151b9fbf0ff6f2ea2e4c15ab1faf7576d436c4e1a93f.json",
+      "capture_hash": "0980c07f3793a856a83d151b9fbf0ff6f2ea2e4c15ab1faf7576d436c4e1a93f",
+      "software_hash": "b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840",
+      "capture_exists": true,
+      "capture_hash_matches": true,
+      "snapshot_hash_matches": true,
+      "raw_checks": [
+        {
+          "hash": "7f214eec723a2fe8ada51da679d2dd35b6028c13b6057ef64e2ce9c53310c7b3",
+          "exists": true,
+          "hash_matches": true
+        }
+      ],
+      "receipt_exists": true,
+      "receipt_sha256": "87b18d719a15499ed888bbf4ca9c96acb11d3287ee7ff7956e964b4baf2fe294",
+      "receipt_attempt_matches": true,
+      "receipt_publication": "complete"
+    }
+  ],
+  "incident_file": {
+    "path": "data/observation/incidents.jsonl",
+    "sha256": "de923be453a1fce333f8434eeaee150f95605c066d31779c7ff93ff7f41f4a11"
+  },
+  "audit_script": {
+    "path": ".tools/reconcile-laptop.py",
+    "sha256": "0b411966e45463210713731108f5f8e10c7422472685fdb1bad076071d1d5cc9"
+  },
+  "final_service_state": "Original PostgreSQL container stopped after read-only reconciliation; Airflow observation unit remained inactive."
+}

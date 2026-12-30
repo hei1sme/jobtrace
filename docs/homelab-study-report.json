@@ -1,0 +1,43 @@
+{
+  "recorded_on": "2026-12-30",
+  "provenance": "Report by the agent operating the home server, 2026-12-30 19:27 UTC+7; earlier summary 2026-12-10",
+  "independently_verified_in_this_checkout": false,
+  "software_sha256": {
+    "first_deployed": "b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840",
+    "running": "946755b193397d3139c66e3d764f12b3c81bda1e457751fa6bac7f0598e69b8d"
+  },
+  "study": {
+    "inclusive_start": "2026-11-25T07:00:00+07:00",
+    "exclusive_end": "2026-12-02T07:00:00+07:00",
+    "scheduled_runs": {"expected": 7, "attempted": 7, "successful": 6, "failed": 1, "missed": 0},
+    "source_intervals": {"expected": 21, "attempted": 21, "in_fully_successful_runs": 18},
+    "interruptions_between_runs": null,
+    "failure": {
+      "date": "2026-11-25",
+      "provider": "jobicy",
+      "error": "transport_failure",
+      "http_status": null,
+      "seconds": 17,
+      "retries_that_sent_a_request": 0,
+      "network_cause": null
+    }
+  },
+  "after_study": {
+    "first_date": "2026-12-10",
+    "last_date": "2026-12-30",
+    "scheduled_runs": {"expected": 21, "successful": 21, "failed": 0, "missed": 0},
+    "earlier_summary_through_2026-12-10": {"reported": 15, "successful": 15},
+    "may_overlap": true
+  },
+  "reboots_recovered": ["2026-12-05", "2026-12-20"],
+  "data_on_2026-12-30": {
+    "distinct_postings": 51,
+    "greenhouse": {"open": 23, "unknown": 15},
+    "lever_demo": {"open": 10},
+    "jobicy": {"closed": 3},
+    "observations": 1234,
+    "database_mib": 9.18,
+    "raw_files": 69
+  },
+  "backup": {"created": "2026-11-25T01:26:00+07:00", "checksum_passes": true, "covers_running_version": false}
+}
