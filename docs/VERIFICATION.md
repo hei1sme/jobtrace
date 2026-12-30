@@ -14,6 +14,7 @@ running version.
 | `dbt build` on invented data | 3 views built, 11 tests passed |
 | `scripts/check-airflow.py` | 4 tasks succeeded: 3 collectors on try 2 after a forced failure, analytics on try 1. The one-hour delay is checked, then shortened for the test |
 | Clean clone in an empty folder | The README steps with uv work: install, example, **49 tests passed**, dbt 3 views and 11 tests. The Airflow environment was not rebuilt in the clone |
+| [First CI run on GitHub](https://github.com/hei1sme/jobtrace/actions/runs/52831654558), commit `7ad675f` | Success. New machine: tests, dbt, a new Airflow environment and the Airflow retry check |
 
 On 30 December the first deployed version (`b5fc70ab981cc3005163f0f06817dbb9247bea2d3706bf7c109797cf0e43f840`) passed its
 43 tests, dbt and the Airflow check. The saved laptop evidence was also checked: 10 of 10 raw files and the study
@@ -83,4 +84,4 @@ unchanged.
 
 [verification.json](verification.json) is the machine record of 16 November 2026: fixture hashes, one Airflow run, dbt
 results and the first live sample (20 Greenhouse, 10 Lever demo and 3 Jobicy records). Its file paths were made relative
-before publication. The CI workflow has never run on GitHub.
+before publication. The first CI run on GitHub is in the table above.

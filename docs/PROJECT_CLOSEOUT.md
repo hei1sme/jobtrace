@@ -20,14 +20,13 @@ operation is known from its reports and exported files. It was not inspected ind
 | Seven scheduled days accounted for | Laptop: 1 succeeded, 6 missed | 6 succeeded, 1 failed, 0 missed ([export](server-study/report.json)) |
 | Fresh environment reproduces it | Pass, clean clone | Installed on Ubuntu 24.04 |
 
-Outside the criteria: a backup of the running version was [restored and matched](BACKUP_RESTORE_RESULT.md) (reported).
+Outside the criteria: the [first CI run on GitHub](https://github.com/hei1sme/jobtrace/actions/runs/52831654558) passed, and a backup of the running version was [restored and matched](BACKUP_RESTORE_RESULT.md) (reported).
 
 ## Open items
 
 1. **Collection after the study.** The owner decides: stop, change or continue
    ([review](SOURCE_POLICY.md#review-of-30-december-2026)).
 2. **Backup location.** No copy outside the server is reported, and Airflow was not started from the restored copy.
-3. **Hosted CI.** Never run. It is not an acceptance criterion.
 
 These will stay unknown: the network cause of the 25 November failure, short interruptions between server runs during the
 study, and why the laptop stopped after 17 November.

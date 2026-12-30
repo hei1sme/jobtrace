@@ -102,8 +102,8 @@ an hour did not help, because the failure stayed saved for that day.
 The fix, now in this repository: a temporary error is kept as evidence but not reused. Airflow waits one hour and
 asks again. The five tests written for the fix fail on the old code and pass on the new code. The server reports
 that all 35 scheduled runs from 26 November to 30 December succeeded. Jobicy did not fail again during the study, so
-there is no evidence yet of the new retry working on a real failure. Why the network failed is unknown: the first version did not save the
-type of error.
+there is no evidence yet of the new retry working on a real failure. Why the network failed is unknown: the first
+version did not save the type of error.
 
 **Six silent days.** The laptop study has no runs for its last six days. When and why the scheduler stopped is
 unknown. The report counts these days as missed and does not fill them in later.
@@ -117,7 +117,8 @@ bash scripts/check.sh                           # lint, format, 49 tests
 ```
 
 The tests erase only a database whose name ends in `_test`, and they do not use the network.
-[Verification](docs/VERIFICATION.md) has the dbt and Airflow checks and their results.
+GitHub Actions runs the same checks, plus dbt and a real Airflow retry, on every push.
+[Verification](docs/VERIFICATION.md) has the commands and results.
 
 <details>
 <summary>Collect from the live sources</summary>
@@ -142,7 +143,6 @@ For a permanent server with Airflow, see the [server guide](docs/HOMELAB.md).
   [closeout](docs/PROJECT_CLOSEOUT.md) lists what is proven and what is still open.
 - Postings that become `uncertain` stay so until the source lists them again.
 - Hashes detect damaged files. They do not stop an administrator who changes both the files and the database.
-- The CI workflow has never run on GitHub.
 - `scripts/cloud/` holds a deployment to a free Oracle server. No server was available, so it was never used.
 
 ## Credits and licence
